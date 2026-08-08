@@ -1,0 +1,675 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Someone Who Kept Standing</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family: Georgia, "Times New Roman", serif;
+    background:#080b12;
+    color:#f5f1e8;
+    overflow-x:hidden;
+}
+
+/* BACKGROUND */
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,.08), transparent 25%),
+        radial-gradient(circle at 80% 70%, rgba(125,150,180,.08), transparent 30%),
+        linear-gradient(135deg,#080b12,#101722,#07090e);
+    z-index:-3;
+}
+
+.stars{
+    position:fixed;
+    inset:0;
+    z-index:-2;
+    overflow:hidden;
+}
+
+.star{
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:white;
+    border-radius:50%;
+    opacity:.5;
+    animation:twinkle 3s infinite ease-in-out;
+}
+
+@keyframes twinkle{
+    0%,100%{opacity:.15; transform:scale(.7);}
+    50%{opacity:.9; transform:scale(1.3);}
+}
+
+/* HERO */
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:40px 25px;
+    position:relative;
+}
+
+.hero-content{
+    max-width:850px;
+    animation:fadeUp 1.8s ease forwards;
+}
+
+.small-title{
+    letter-spacing:5px;
+    text-transform:uppercase;
+    font-size:12px;
+    color:#c7b99b;
+    margin-bottom:25px;
+}
+
+.hero h1{
+    font-size:clamp(42px,9vw,90px);
+    line-height:1.05;
+    font-weight:400;
+    margin-bottom:28px;
+}
+
+.hero h1 span{
+    color:#d8c8a8;
+    font-style:italic;
+}
+
+.hero p{
+    max-width:650px;
+    margin:auto;
+    color:#b9bec8;
+    font-size:18px;
+    line-height:1.8;
+}
+
+.scroll{
+    margin-top:55px;
+    font-size:11px;
+    letter-spacing:4px;
+    color:#777f8b;
+    animation:breathe 2s infinite;
+}
+
+@keyframes breathe{
+    0%,100%{opacity:.4;}
+    50%{opacity:1;}
+}
+
+/* SECTIONS */
+section{
+    min-height:100vh;
+    padding:100px 25px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.container{
+    width:100%;
+    max-width:850px;
+}
+
+.card{
+    background:rgba(255,255,255,.045);
+    border:1px solid rgba(255,255,255,.09);
+    border-radius:28px;
+    padding:50px 35px;
+    backdrop-filter:blur(12px);
+    box-shadow:0 25px 70px rgba(0,0,0,.35);
+}
+
+.label{
+    color:#c8b792;
+    text-transform:uppercase;
+    letter-spacing:4px;
+    font-size:11px;
+    margin-bottom:20px;
+}
+
+h2{
+    font-size:clamp(32px,6vw,55px);
+    font-weight:400;
+    line-height:1.2;
+    margin-bottom:30px;
+}
+
+.text{
+    color:#c0c4cc;
+    font-size:18px;
+    line-height:1.9;
+}
+
+.text em{
+    color:#eee6d5;
+}
+
+/* QUOTE */
+.quote-section{
+    text-align:center;
+}
+
+.quote{
+    font-size:clamp(28px,5vw,48px);
+    line-height:1.4;
+    font-style:italic;
+    color:#eee7d9;
+}
+
+.quote-author{
+    margin-top:30px;
+    color:#8c939e;
+    letter-spacing:3px;
+    font-size:11px;
+    text-transform:uppercase;
+}
+
+/* LETTER */
+.letter{
+    margin-top:30px;
+    color:#c9ccd2;
+    font-size:18px;
+    line-height:2;
+}
+
+.letter p{
+    margin-bottom:25px;
+}
+
+/* BUTTON */
+.btn-wrap{
+    text-align:center;
+    margin-top:45px;
+}
+
+button{
+    border:none;
+    background:transparent;
+    color:#e7dcc8;
+    border:1px solid rgba(231,220,200,.4);
+    padding:15px 30px;
+    border-radius:50px;
+    font-family:inherit;
+    font-size:14px;
+    letter-spacing:2px;
+    cursor:pointer;
+    transition:.4s;
+}
+
+button:hover{
+    background:#e7dcc8;
+    color:#10131a;
+    transform:translateY(-3px);
+}
+
+/* SECRET MESSAGE */
+.hidden-message{
+    max-height:0;
+    overflow:hidden;
+    opacity:0;
+    transition:1s ease;
+}
+
+.hidden-message.show{
+    max-height:500px;
+    opacity:1;
+    margin-top:35px;
+}
+
+/* FINAL */
+.final{
+    min-height:90vh;
+    text-align:center;
+}
+
+.final h2{
+    font-size:clamp(40px,8vw,75px);
+}
+
+.final p{
+    max-width:650px;
+    margin:auto;
+    color:#aeb3bc;
+    line-height:1.9;
+    font-size:18px;
+}
+
+.signature{
+    margin-top:50px;
+    color:#d4c6a9;
+    font-style:italic;
+    font-size:20px;
+}
+
+/* FADE ANIMATION */
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* MOBILE */
+@media(max-width:600px){
+    .card{
+        padding:38px 24px;
+        border-radius:22px;
+    }
+
+    .hero p,
+    .text,
+    .letter,
+    .final p{
+        font-size:16px;
+    }
+
+    section{
+        padding:80px 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- STARS -->
+<div class="stars" id="stars"></div>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-content">
+
+        <div class="small-title">
+            A little message for wifey
+        </div>
+
+        <h1>
+            For the person who<br>
+            <span>kept standing.</span>
+        </h1>
+
+        <p>
+            I may not know your whole story.
+            I may not even know you personally.
+            But somehow, the little that I have seen
+            tells me that there is something beautiful
+            about the person you chose to become.
+        </p>
+
+        <div class="scroll">
+            SCROLL SLOWLY ↓
+        </div>
+
+    </div>
+</section>
+
+
+<!-- SECTION 1 -->
+<section>
+    <div class="container">
+        <div class="card">
+
+            <div class="label">I noticed something</div>
+
+            <h2>
+                Life must have been heavy.
+            </h2>
+
+            <div class="text">
+
+                <p>
+                    I don't know every battle you've fought.
+                    I don't know how many nights you had to
+                    silently hold yourself together.
+                    And I don't know how many times life
+                    gave you reasons to give up.
+                </p>
+
+                <br>
+
+                <p>
+                    But somehow...
+                    <em>you're still here.</em>
+                </p>
+
+                <br>
+
+                <p>
+                    Still standing.
+                    Still moving.
+                    Still choosing to be kind.
+                </p>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- QUOTE -->
+<section class="quote-section">
+    <div class="container">
+
+        <div class="quote">
+            “Sometimes the strongest people
+            are the ones who never tell anyone
+            how hard they had to be strong.”
+        </div>
+
+        <div class="quote-author">
+            — For you
+        </div>
+
+    </div>
+</section>
+
+
+<!-- SECTION 2 -->
+<section>
+    <div class="container">
+        <div class="card">
+
+            <div class="label">What I admire</div>
+
+            <h2>
+                You didn't let the pain
+                make you cruel.
+            </h2>
+
+            <div class="text">
+
+                <p>
+                    And honestly, that is something
+                    worth admiring.
+                </p>
+
+                <br>
+
+                <p>
+                    There are people who become bitter
+                    because life hurt them.
+                    There are people who choose to hurt
+                    others because they were once hurt.
+                </p>
+
+                <br>
+
+                <p>
+                    But if everything you've been through
+                    still allowed you to remain humble,
+                    gentle, and good...
+                    then perhaps your greatest victory
+                    isn't surviving your past.
+                </p>
+
+                <br>
+
+                <p>
+                    <em>
+                    Perhaps your greatest victory is
+                    becoming someone your past
+                    couldn't destroy.
+                    </em>
+                </p>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- LETTER -->
+<section>
+    <div class="container">
+
+        <div class="card">
+
+            <div class="label">A letter you may never know you needed</div>
+
+            <h2>
+                You are doing better
+                than you think.
+            </h2>
+
+            <div class="letter">
+
+                <p>
+                    Hey.
+                </p>
+
+                <p>
+                    I know this might seem strange,
+                    especially because we don't really
+                    know each other personally.
+                </p>
+
+                <p>
+                    But sometimes, you don't need to
+                    know someone's entire story to
+                    recognize something good in them.
+                </p>
+
+                <p>
+                    And from what I can see,
+                    you seem like someone who has
+                    carried a lot without making the
+                    world carry the weight for you.
+                </p>
+
+                <p>
+                    So if nobody has told you lately,
+                    let me be one of the people to say it:
+                </p>
+
+                <p>
+                    <strong>
+                    I'm proud of the person you continue
+                    to become.
+                    </strong>
+                </p>
+
+                <p>
+                    Not because your life has been easy.
+                    But because it hasn't been easy,
+                    and you still chose to remain
+                    humble.
+                </p>
+
+                <p>
+                    Please don't ever think that your
+                    quiet strength goes unnoticed.
+                </p>
+
+                <p>
+                    Somewhere along the way,
+                    someone is probably looking at you
+                    and thinking,
+                    <em>
+                    "I hope I become that strong someday."
+                    </em>
+                </p>
+
+            </div>
+
+            <div class="btn-wrap">
+                <button onclick="showMessage()">
+                    OPEN ONE LAST MESSAGE
+                </button>
+            </div>
+
+            <div class="hidden-message" id="secret">
+
+                <div class="letter">
+
+                    <p>
+                        And if life ever becomes too heavy again,
+                        I hope you remember this:
+                    </p>
+
+                    <p>
+                        You have already survived days
+                        you once thought you couldn't.
+                    </p>
+
+                    <p>
+                        So take your time.
+                        Rest when you need to.
+                        Cry if you have to.
+                        Start over if necessary.
+                    </p>
+
+                    <p>
+                        Just don't give up on yourself.
+                    </p>
+
+                    <p>
+                        The world needs more people who
+                        can go through difficult things
+                        without losing their kindness.
+                    </p>
+
+                    <p>
+                        <strong>
+                        And I hope you remain one of them.
+                        </strong>
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- FINAL -->
+<section class="final">
+
+    <div class="container">
+
+        <div class="label">
+            Before you leave
+        </div>
+
+        <h2>
+            Keep going.
+        </h2>
+
+        <p>
+            Not because life will always be easy,
+            but because there are still beautiful
+            chapters waiting for someone like you.
+        </p>
+
+        <p style="margin-top:25px;">
+            And maybe one day, when you look back,
+            you'll realize that all those moments
+            that tried to break you...
+            were only proof of how strong you became.
+        </p>
+
+        <div class="signature">
+            Stay soft. Stay humble. Stay you.
+        </div>
+      <p>From your stranger hubby</p>
+
+    </div>
+
+</section>
+
+
+<script>
+
+/* CREATE STARS */
+const stars = document.getElementById("stars");
+
+for(let i = 0; i < 100; i++){
+
+    const star = document.createElement("div");
+
+    star.classList.add("star");
+
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+
+    star.style.animationDelay =
+        Math.random() * 4 + "s";
+
+    star.style.animationDuration =
+        (2 + Math.random() * 4) + "s";
+
+    stars.appendChild(star);
+}
+
+
+/* SECRET MESSAGE */
+function showMessage(){
+
+    const message =
+        document.getElementById("secret");
+
+    message.classList.toggle("show");
+
+}
+
+
+/* FADE IN ON SCROLL */
+const sections =
+    document.querySelectorAll("section");
+
+const observer =
+    new IntersectionObserver(
+        entries => {
+
+            entries.forEach(entry => {
+
+                if(entry.isIntersecting){
+
+                    entry.target.style.animation =
+                        "fadeUp 1.2s ease forwards";
+
+                }
+
+            });
+
+        },
+        {
+            threshold:0.15
+        }
+    );
+
+sections.forEach(section =>
+    observer.observe(section)
+);
+
+</script>
+
+</body>
+</html>
+
